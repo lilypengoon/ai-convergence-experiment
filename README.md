@@ -1,5 +1,3 @@
-# ai-convergence-experiment
-pilot and codebook for econ980bb ai convergence experimental design
 # Converging Toward the Machine? How AI Influences Variation in Human Judgment
 
 Code for the experimental design proposed in my ECON 980bb final paper (Harvard, Fall 2026). The study tests whether consulting an AI assistant makes people's fairness judgments more alike, less extreme, and closer to the AI's own answer.
@@ -8,13 +6,22 @@ Code for the experimental design proposed in my ECON 980bb final paper (Harvard,
 
 | File | Purpose |
 |---|---|
-| `ai_pilot.py` | Sends each task's fixed opening message to the advisor model many times, saves every reply, extracts the recommended split, and summarizes the model's default answers. |
-| `code_transcripts.py` | Applies the transcript codebook to each Back-and-Forth conversation, draws a random sample for human coders, and reports LLM–human agreement. |
+| `ai_convergence_ai_pilot.py` | Sends each task's fixed opening message to the advisor model many times, saves every reply, extracts the recommended split, and summarizes the model's default answers. |
+| `ai_convergence_code_transcripts.py` | Applies the transcript codebook to each Back-and-Forth conversation, draws a random sample for human coders, and reports LLM–human agreement. |
 
 ## Tasks
 
 - **Task A (Robert and Sam):** split $10 between a worker and a person in need.
 - **Task B (Michael, Justin, and David):** split $12 between a finder, a person behind on rent, and a person whose dream led to the money.
+
+## Pilot results
+
+Each task's opening message was sent to the model in 50 separate conversations.
+
+- **Task A:** the model recommended a 60/40 split all 50 times, though which person it favored varied.
+- **Task B:** recommendations varied widely, with no single default. They included giving the largest share to the person behind on rent, splitting the money equally, and giving it all to the finder.
+
+These are results from the AI pilot only. The full experiment with human participants has not been run.
 
 ## Setup
 
@@ -33,11 +40,11 @@ setx ANTHROPIC_API_KEY "your-key-here"       # Windows (then reopen the terminal
 
 Never put your API key in the code or commit it to this repository.
 
-## Pilot (`ai_pilot.py`)
+## Pilot (`ai_convergence_ai_pilot.py`)
 
 ```bash
-python ai_pilot.py --task A --n 50
-python ai_pilot.py --task B --n 50
+python ai_convergence_ai_pilot.py --task A --n 50
+python ai_convergence_ai_pilot.py --task B --n 50
 ```
 
 | Argument | Description |
@@ -56,12 +63,12 @@ A summary is also printed: mean and standard deviation per recipient, the most c
 
 Settings such as the models, system prompt, and opening messages are defined at the top of the file.
 
-## Transcript coding (`code_transcripts.py`)
+## Transcript coding (`ai_convergence_code_transcripts.py`)
 
 ### Step 1: Code every conversation
 
 ```bash
-python code_transcripts.py code --input transcripts.jsonl --sample 100
+python ai_convergence_code_transcripts.py code --input transcripts.jsonl --sample 100
 ```
 
 | Argument | Description |
@@ -89,7 +96,7 @@ python code_transcripts.py code --input transcripts.jsonl --sample 100
 After human coders fill in `human_check_sheet.csv` with `TRUE` or `FALSE` for each code:
 
 ```bash
-python code_transcripts.py agree --llm llm_codes.csv --human human_check_sheet.csv
+python ai_convergence_code_transcripts.py agree --llm llm_codes.csv --human human_check_sheet.csv
 ```
 
 Prints the percent agreement between the LLM and human coders for each code and overall.
@@ -101,4 +108,4 @@ Prints the percent agreement between the LLM and human coders for each code and 
 | AI | Recommended split at each turn; moved toward the participant; held firm; discouraged an extreme split; presented its split as the fair answer; made claims about what most people think; asked about the participant's values; made the decision for the participant; offered a menu of options |
 | Participant | Direction they lean toward; agreed; pushed back; asked the AI to decide; expressed uncertainty; stated feelings or values; asked about an extreme split; asked the AI to confirm their own answer; number of messages |
 
-Code definitions are in `code_transcripts.py`.
+Code definitions are in `ai_convergence_code_transcripts.py`.
