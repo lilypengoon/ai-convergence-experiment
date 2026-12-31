@@ -1,4 +1,5 @@
 # Converging Toward the Machine? How AI Influences Variation in Human Judgment
+[Read the full paper](converging-toward-the-machine.pdf)
 
 Code for the experimental design proposed in my ECON 980bb final paper (Harvard, Fall 2026). The study tests whether consulting an AI assistant makes people's fairness judgments more alike, less extreme, and closer to the AI's own answer.
 
